@@ -2,7 +2,7 @@
 
 **EMNLP 2026 · Main Conference**
 
-[Paper (OpenReview)](https://openreview.net/forum?id=YjnRdRvMG6) · [Repository](https://github.com/shuanncai/Entropy-Equilibrium-Sampling)
+[Paper (OpenReview)](https://openreview.net/forum?id=YjnRdRvMG6) · [Repository](https://github.com/shuanncai/Entropy-Equilibrium-Sampling) · [Errata](ERRATA.md)
 
 Entropy Equilibrium Sampling (**EES**) is a distribution-adaptive decoding method that selects a candidate set at each generation step by comparing **normalized entropy** with **cumulative probability mass**. It requires no truncation-specific hyperparameter tuning or auxiliary model. Generation temperature remains a user-controlled setting.
 
@@ -60,6 +60,19 @@ On GSM8K with Qwen3-8B, EES achieves **62.53%** average accuracy without thinkin
 
 See the paper for the full baseline comparisons, accuracy-diversity analysis, creative-writing evaluations, and experimental settings.
 
+## Errata and clarifications
+
+The following corrections and dataset-split clarifications apply to the published paper (see [ERRATA.md](ERRATA.md) for full details):
+
+| Location | Original paper | Correction / clarification |
+| --- | --- | --- |
+| Table 10 (Appendix J): Eta (`Fixed@τ=0.8` at `τ=0.5`) | `71.84` (`η=6e-4`) | **`77.17`** (`η=6e-4`) |
+| Table 10 (Appendix J): Eta transfer drop `Δ` at `τ=0.5` | `−5.32` | **`—` (`0.00` pp)** |
+| Section 4.2 & Appendix J text | Baseline drop of 4.6–7.2% across temperatures | Scoped to **settings where the optimal hyperparameter changes** across temperatures (`0.00` pp when optimal hyperparameters coincide) |
+| Table 7 (Appendix E): StrategyQA test size | `2,290` Train / `490` Test | Evaluation uses a **custom labeled split** from the public StrategyQA training set: **`1,599` Train / `319` Validation / `687` Test** (`data/strategy_qa/`) |
+
+All EES results and all other tables in the paper (Tables 1–6, 8–9, and 11–13) are unaffected.
+
 ## Repository structure
 
 ```text
@@ -77,6 +90,7 @@ See the paper for the full baseline comparisons, accuracy-diversity analysis, cr
 ├── generate_testresult_with_best_hyperparameter.sh
 ├── batch_evaluation.sh                          # Historical experiment helper scripts
 ├── requirements.txt                             # Dependencies for the current snapshot
+├── ERRATA.md                                    # Paper errata and dataset-split clarifications
 └── LICENSE
 ```
 
